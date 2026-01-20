@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Circuito de Detección de Overflow</title>
+  </head>
+  <body>
+    <div class="circuit-container">
+      <h1 class="title">Detección de Overflow en Sumador de 4 bits</h1>
+      <div class="circuit-area">
+        <!-- Sumadores Completos -->
+        <div class="full-adder fa0">
+          FA0
+          <div class="circle cin"></div>
+          <div class="circle cout"></div>
+        </div>
+        <div class="full-adder fa1">
+          FA1
+          <div class="circle cin"></div>
+          <div class="circle cout"></div>
+        </div>
+        <div class="full-adder fa2">
+          FA2
+          <div class="circle cin"></div>
+          <div class="circle cout"></div>
+        </div>
+        <div class="full-adder fa3">
+          FA3
+          <div class="circle cin"></div>
+          <div class="circle cout"></div>
+        </div>
+
+        <!-- Líneas principales de entrada -->
+        <div class="input-line line-a"></div>
+        <div class="input-line line-b"></div>
+
+        <!-- Conexiones de entrada -->
+        <div class="input-connection conn-a0"></div>
+        <div class="input-connection conn-a1"></div>
+        <div class="input-connection conn-a2"></div>
+        <div class="input-connection conn-a3"></div>
+        <div class="input-connection conn-b0"></div>
+        <div class="input-connection conn-b1"></div>
+        <div class="input-connection conn-b2"></div>
+        <div class="input-connection conn-b3"></div>
+
+        <!-- Líneas de acarreo con flechas -->
+        <div class="carry-line c0-horizontal"></div>
+        <div class="arrow" style="top: 278px; left: 95px"></div>
+        <div class="carry-line c0-vertical"></div>
+        <div class="label carry-labels" style="top: 295px; left: 65px">C0</div>
+
+        <div class="carry-line c1-out-vertical"></div>
+        <div class="arrow" style="top: 278px; left: 219px"></div>
+        <div class="carry-line c1-horizontal"></div>
+        <div class="carry-line c1-in-vertical"></div>
+        <div class="label carry-labels" style="top: 295px; left: 190px">C1</div>
+
+        <div class="carry-line c2-out-vertical"></div>
+        <div class="arrow" style="top: 278px; left: 339px"></div>
+        <div class="carry-line c2-horizontal"></div>
+        <div class="carry-line c2-in-vertical"></div>
+        <div class="label carry-labels" style="top: 295px; left: 310px">C2</div>
+
+        <div class="carry-line c3-out-vertical"></div>
+        <div class="arrow" style="top: 278px; left: 459px"></div>
+        <div class="carry-line c3-horizontal"></div>
+        <div class="carry-line c3-in-vertical"></div>
+        <div class="label carry-labels" style="top: 295px; left: 430px">C3</div>
+
+        <div class="carry-line c4-out-vertical"></div>
+        <div class="arrow" style="top: 278px; left: 579px"></div>
+        <div class="carry-line c4-horizontal"></div>
+        <div class="label carry-labels" style="top: 295px; left: 560px">C4</div>
+
+        <!-- Líneas de salida de suma -->
+        <div class="sum-line s0-line"></div>
+        <div class="sum-line s1-line"></div>
+        <div class="sum-line s2-line"></div>
+        <div class="sum-line s3-line"></div>
+
+        <!-- Compuerta XOR -->
+        <div class="xor-gate">
+          <div class="xor-body">
+            XOR
+            <div class="xor-output"></div>
+          </div>
+        </div>
+
+        <!-- Conexiones a XOR con flechas -->
+        <div class="xor-connection c3-to-xor-tap"></div>
+        <div class="xor-connection c3-to-xor-horizontal"></div>
+        <div class="xor-connection c3-to-xor-vertical"></div>
+        <div class="xor-connection c3-to-xor-final"></div>
+        <div class="arrow green" style="top: 210px; left: 770px"></div>
+        <div class="label carry-labels" style="top: 200px; left: 650px">C3</div>
+
+        <div class="xor-connection c4-to-xor-tap"></div>
+        <div class="xor-connection c4-to-xor-horizontal"></div>
+        <div class="xor-connection c4-to-xor-vertical"></div>
+        <div class="xor-connection c4-to-xor-final"></div>
+        <div class="arrow green" style="top: 250px; left: 770px"></div>
+        <div class="label carry-labels" style="top: 255px; left: 650px">C4</div>
+
+        <!-- Línea de salida Overflow -->
+        <div class="overflow-line"></div>
+        <div class="arrow green" style="top: 228px; left: 870px"></div>
+
+        <!-- Etiquetas -->
+        <div class="label input-labels">A:<br />B:</div>
+        <div class="label bit-labels" style="top: 45px; left: 135px">A0</div>
+        <div class="label bit-labels" style="top: 45px; left: 255px">A1</div>
+        <div class="label bit-labels" style="top: 45px; left: 375px">A2</div>
+        <div class="label bit-labels" style="top: 45px; left: 495px">A3</div>
+        <div class="label bit-labels" style="top: 115px; left: 125px">B0</div>
+        <div class="label bit-labels" style="top: 115px; left: 245px">B1</div>
+        <div class="label bit-labels" style="top: 115px; left: 365px">B2</div>
+        <div class="label bit-labels" style="top: 115px; left: 485px">B3</div>
+        <div class="label sum-labels" style="top: 305px; left: 135px">S0</div>
+        <div class="label sum-labels" style="top: 305px; left: 255px">S1</div>
+        <div class="label sum-labels" style="top: 305px; left: 375px">S2</div>
+        <div class="label sum-labels" style="top: 305px; left: 495px">S3</div>
+        <div class="overflow-label">OVERFLOW</div>
+      </div>
+    </div>
+  </body>
+</html>
